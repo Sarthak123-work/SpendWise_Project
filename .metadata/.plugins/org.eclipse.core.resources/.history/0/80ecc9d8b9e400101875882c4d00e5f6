@@ -1,0 +1,10 @@
+package com.ServiceIMPL;
+
+import org.springframework.stereotype.Service;
+
+import com.Service.NotificationService;
+
+@Service
+public class NotificationServiceIMPL implements NotificationService{
+
+}

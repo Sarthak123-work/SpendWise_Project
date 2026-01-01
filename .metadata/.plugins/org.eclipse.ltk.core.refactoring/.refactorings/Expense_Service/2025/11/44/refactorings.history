@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<session version="1.0">
+<refactoring comment="Copy package &apos;com.Exception&apos; to &apos;Budget_Service/src/main/java/com.ServiceIMPL&apos;&#x0A;- Original project: &apos;Expense_Service&apos;&#x0A;- Destination element: &apos;Budget_Service/src/main/java/com.ServiceIMPL&apos;&#x0A;- Original element: &apos;Expense_Service/src/main/java/com.Exception&apos;" description="Copy package" destination="=Budget_Service/src\/main\/java=/optional=/true=/=/maven.pomderived=/true=/&lt;com.ServiceIMPL" element1="/src\/main\/java=/optional=/true=/=/maven.pomderived=/true=/&lt;com.Exception" flags="589830" fragments="1" id="org.eclipse.jdt.ui.copy" policy="org.eclipse.jdt.ui.copyPackages" stamp="1761973611442" version="1.0"/>
+</session>

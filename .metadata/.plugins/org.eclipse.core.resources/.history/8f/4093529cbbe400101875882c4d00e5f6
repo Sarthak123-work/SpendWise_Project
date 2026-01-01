@@ -1,0 +1,13 @@
+package com.Service;
+
+import com.DTO.NotificationEventDTO;
+
+public interface NotificationService {
+
+	String sendBudgetLimitExceededNotification();
+
+    String sendMonthEndReminder();
+
+	
+
+}

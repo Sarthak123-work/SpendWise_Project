@@ -1,0 +1,15 @@
+package com.DTO;
+
+import java.time.LocalDate;
+
+public class NotificationDTO {
+
+    private String email;
+    private String categoryType;
+    private Double limitAmount;
+    private Double currentSpent;
+    private LocalDate endDate;
+    private Double remainingAmount;
+
+    // getters & setters
+}

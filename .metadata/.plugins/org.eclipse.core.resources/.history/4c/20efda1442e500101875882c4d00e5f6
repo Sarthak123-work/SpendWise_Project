@@ -1,0 +1,18 @@
+spring:
+  mail:
+    host: smtp.gmail.com
+    port: 587
+    username: sarthakjagtap01@gmail.com
+    password: gawe hfbn smvn iqf         
+    protocol: smtp
+    properties:
+      mail.smtp.auth: true
+      mail.smtp.starttls.enable: true
+      
+
+server:
+  port: 2004
+
+logging:
+  level:
+    org.springframework.mail: DEBUG

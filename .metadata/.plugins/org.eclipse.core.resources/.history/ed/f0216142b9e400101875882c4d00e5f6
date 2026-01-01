@@ -1,0 +1,70 @@
+package com.Controller;
+
+
+
+import lombok.extern.slf4j.Slf4j;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+
+import com.DTO.NotificationEventDTO;
+import com.Service.NotificationService;
+
+@RestController
+@RequestMapping("/notification")
+@Slf4j
+public class NotificationController {
+
+    @Autowired
+    private NotificationService notificationService;
+
+    /**
+     * Health Check API
+     */
+    @GetMapping("/health")
+    public ResponseEntity<String> healthCheck() {
+        return ResponseEntity.ok("Notification-Service is running");
+    }
+
+    /**
+     * API to trigger Budget Limit Exceeded Notification
+     */
+    @PostMapping("/exceed-limit")
+    public ResponseEntity<String> sendExceedLimitNotification(
+            @RequestBody NotificationEventDTO eventDTO) {
+
+        log.info("Received Exceed Limit Notification request for email: {}",
+                eventDTO.getEmail());
+
+        // Force event type for safety
+        eventDTO.setEventType("BUDGET_LIMIT_CROSSED");
+
+        notificationService.processNotification(eventDTO);
+
+        return new ResponseEntity<>(
+                "Budget limit exceeded notification sent successfully",
+                HttpStatus.OK);
+    }
+
+    /**
+     * API to trigger Month End Reminder Notification
+     */
+    @PostMapping("/month-end")
+    public ResponseEntity<String> sendMonthEndNotification(
+            @RequestBody NotificationEventDTO eventDTO) {
+
+        log.info("Received Month End Notification request for email: {}",
+                eventDTO.getEmail());
+
+        // Force event type for safety
+        eventDTO.setEventType("MONTH_END_REMINDER");
+
+        notificationService.processNotification(eventDTO);
+
+        return new ResponseEntity<>(
+                "Month end reminder notification sent successfully",
+                HttpStatus.OK);
+    }
+}

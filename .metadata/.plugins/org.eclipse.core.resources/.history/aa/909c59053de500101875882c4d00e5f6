@@ -1,0 +1,11 @@
+package com.ServiceIMPL;
+
+import org.springframework.stereotype.Service;
+
+import com.Service.EmailService;
+
+@Service
+public class EmailServiceIMPL implements EmailService{
+	
+
+}

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<aop-reference-model>
+<aop-project name="Service_Registry"/>
+<aop-project name="Budget_Service"/>
+<aop-project name="Expense_Service"/>
+<aop-project name="Authentication_API"/>
+<aop-project name="AdminServer"/>
+</aop-reference-model>

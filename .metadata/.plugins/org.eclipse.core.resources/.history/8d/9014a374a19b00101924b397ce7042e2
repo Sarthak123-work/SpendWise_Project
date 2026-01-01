@@ -1,0 +1,89 @@
+package com.DTO;
+
+import javax.persistence.Column;
+import javax.persistence.GeneratedValue;
+import javax.persistence.GenerationType;
+import javax.persistence.Id;
+import javax.validation.constraints.Email;
+import javax.validation.constraints.NotBlank;
+import javax.validation.constraints.Size;
+
+public class signUpDTO {
+	@Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "user_id")
+    private Integer userId;
+
+    @Column(name = "name", nullable = false, length = 100)
+    @NotBlank(message = "Name is required")
+    @Size(min = 2 , max = 100, message = "Name must be 2-100 characters")
+    private String name;
+
+    @Column(name = "email", unique = true, nullable = false, length = 150)
+    @Email(message = "Invalid email format")
+    @NotBlank(message = "Email is required")
+    private String email;
+    
+    @Column(name = "pwd", nullable = false)
+    @NotBlank(message = "Password is required")
+    @Size(min = 6, message = "Password must be at least 6 characters")
+    private String pwd;
+
+	public Integer getUserId() {
+		return userId;
+	}
+
+	public void setUserId(Integer userId) {
+		this.userId = userId;
+	}
+
+	public String getName() {
+		return name;
+	}
+
+	public void setName(String name) {
+		this.name = name;
+	}
+
+	public String getEmail() {
+		return email;
+	}
+
+	public void setEmail(String email) {
+		this.email = email;
+	}
+
+	public String getPwd() {
+		return pwd;
+	}
+
+	public void setPwd(String pwd) {
+		this.pwd = pwd;
+	}
+
+	public signUpDTO() {
+		super();
+		// TODO Auto-generated constructor stub
+	}
+
+	@Override
+	public String toString() {
+		return "signUpDTO [userId=" + userId + ", name=" + name + ", email=" + email + ", pwd=" + pwd + "]";
+	}
+
+	public signUpDTO(Integer userId,
+			@NotBlank(message = "Name is required") @Size(min = 2, max = 100, message = "Name must be 2-100 characters") String name,
+			@Email(message = "Invalid email format") @NotBlank(message = "Email is required") String email,
+			@NotBlank(message = "Password is required") @Size(min = 6, message = "Password must be at least 6 characters") String pwd) {
+		super();
+		this.userId = userId;
+		this.name = name;
+		this.email = email;
+		this.pwd = pwd;
+	}
+    
+    
+    
+    
+
+}

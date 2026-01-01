@@ -1,0 +1,6 @@
+server:
+  port: 2004
+
+logging:
+  level:
+    org.springframework.mail: DEBUG

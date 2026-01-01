@@ -1,0 +1,5 @@
+package com.Config;
+
+public class MailConfig {
+
+}

@@ -1,0 +1,102 @@
+package com.DTO;
+
+import java.io.Serializable;
+import java.time.LocalDate;
+
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import lombok.extern.slf4j.Slf4j;
+
+public class NotificationEventDTO implements Serializable{
+	
+	
+
+	    private static final long serialVersionUID = 1L;
+
+	    // Event type
+	    private String eventType; 
+	    // BUDGET_LIMIT_CROSSED
+	    // MONTH_END_REMINDER
+
+	    // User info
+	    private Integer userId;
+	    private String email;
+
+	    // Budget info
+	    private String categoryType;
+	    private Double limitAmount;
+	    private Double currentSpent;
+
+	    // Month-end reminder
+	    private LocalDate endDate;
+	    private Double remainingAmount;
+
+	    // Getters & Setters
+
+	    public String getEventType() {
+	        return eventType;
+	    }
+
+	    public void setEventType(String eventType) {
+	        this.eventType = eventType;
+	    }
+
+	    public Integer getUserId() {
+	        return userId;
+	    }
+
+	    public void setUserId(Integer userId) {
+	        this.userId = userId;
+	    }
+
+	    public String getEmail() {
+	        return email;
+	    }
+
+	    public void setEmail(String email) {
+	        this.email = email;
+	    }
+
+	    public String getCategoryType() {
+	        return categoryType;
+	    }
+
+	    public void setCategoryType(String categoryType) {
+	        this.categoryType = categoryType;
+	    }
+
+	    public Double getLimitAmount() {
+	        return limitAmount;
+	    }
+
+	    public void setLimitAmount(Double limitAmount) {
+	        this.limitAmount = limitAmount;
+	    }
+
+	    public Double getCurrentSpent() {
+	        return currentSpent;
+	    }
+
+	    public void setCurrentSpent(Double currentSpent) {
+	        this.currentSpent = currentSpent;
+	    }
+
+	    public LocalDate getEndDate() {
+	        return endDate;
+	    }
+
+	    public void setEndDate(LocalDate endDate) {
+	        this.endDate = endDate;
+	    }
+
+	    public Double getRemainingAmount() {
+	        return remainingAmount;
+	    }
+
+	    public void setRemainingAmount(Double remainingAmount) {
+	        this.remainingAmount = remainingAmount;
+	    }
+
+	
+}
